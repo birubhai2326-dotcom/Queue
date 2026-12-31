@@ -6,7 +6,7 @@
   "license": "MIT",
   "scripts": {
     "dev": "npm run build && wrangler dev",
-    "build": "vite build web",
+    "build": "sh scripts/build.sh",
     "typecheck": "tsc --noEmit && tsc --noEmit -p web",
     "test": "vitest run",
     "db:migrate:local": "wrangler d1 migrations apply DB --local",

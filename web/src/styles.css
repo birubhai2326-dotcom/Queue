@@ -1,0 +1,53 @@
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+
+/* Hospital wayfinding: quiet neutrals, one teal, and the printed token slip. */
+:root {
+  color-scheme: light dark;
+  --bg: #f6f7f7; --surface: #ffffff; --line: #dde1e1;
+  --text: #17201f; --text-2: #48524f; --muted: #626c6a;
+  --accent: #0f6257; --on-accent: #ffffff; --danger: #a3362b;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121514; --surface: #1a1f1e; --line: #2c3331;
+    --text: #e8ecea; --text-2: #bcc4c2; --muted: #98a29f;
+    --accent: #6cc3b4; --on-accent: #0b211d; --danger: #ee8f84;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.5 'IBM Plex Sans', system-ui, sans-serif; }
+header { border-bottom: 1px solid var(--line); background: var(--surface); }
+header nav { max-width: 640px; margin: 0 auto; padding: 12px 16px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+header .brand { margin-right: auto; font-weight: 500; color: var(--text); text-decoration: none; }
+main { max-width: 640px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { font-size: 24px; line-height: 32px; font-weight: 500; margin: 0 0 8px; }
+h2 { font-size: 16px; font-weight: 500; margin: 32px 0 8px; }
+p { margin: 0 0 12px; color: var(--text-2); }
+a { color: var(--accent); }
+.muted { color: var(--muted); font-size: 14px; }
+.list { list-style: none; margin: 16px 0; padding: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.list li + li { border-top: 1px solid var(--line); }
+.list a, .list button.row, .list div.row { display: block; width: 100%; padding: 12px 16px; text-align: left; text-decoration: none; color: var(--text); background: none; border: 0; font: inherit; }
+.list a:hover, .list button.row:hover { background: var(--bg); }
+.list .muted { display: block; }
+form { display: grid; gap: 16px; margin-top: 16px; }
+label { display: grid; gap: 4px; font-size: 14px; color: var(--text-2); }
+input, select { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; min-height: 44px; width: 100%; }
+button, .button { font: inherit; font-weight: 500; min-height: 44px; padding: 8px 16px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer; text-decoration: none; }
+button.primary, .button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+button.danger { color: var(--danger); }
+header button { min-height: 32px; padding: 4px 12px; }
+button:disabled { opacity: 0.5; cursor: default; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+.error { color: var(--danger); }
+.slip { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; margin: 16px 0; }
+.slip > div { padding: 20px; }
+.slip > div + div { border-top: 2px dashed var(--line); }
+.slip .number { font: 500 56px/1.1 'IBM Plex Mono', monospace; font-variant-numeric: tabular-nums; }
+.stats { display: flex; gap: 32px; }
+.stats strong { display: block; font: 500 24px/32px 'IBM Plex Mono', monospace; }
+dialog { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); max-width: 360px; padding: 20px; }
+dialog::backdrop { background: rgb(0 0 0 / 40%); }
